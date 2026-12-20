@@ -1,0 +1,104 @@
+{
+  "name": "ZLibrary for iOS",
+  "identifier": "io.github.ashbruh.zlibrary-ios",
+  "subtitle": "A native Z-Library client with offline downloads",
+  "description": "Unofficial, open-source SideStore / AltStore / FlareStore / Feather source for ZLibrary for iOS, a native SwiftUI port of the KOReader Z-Library plugin.",
+  "iconURL": "https://ashbruh.github.io/zlibrary-altstore/icon.png",
+  "website": "https://ashbruh.github.io/zlibrary-altstore/",
+  "tintColor": "#D45D32",
+  "featuredApps": [
+    "com.ahmedrazak.zlibrary"
+  ],
+  "apps": [
+    {
+      "name": "ZLibrary",
+      "bundleIdentifier": "com.ahmedrazak.zlibrary",
+      "developerName": "ashbruh",
+      "subtitle": "Search, sync & save books for offline reading",
+      "localizedDescription": "A native, unofficial SwiftUI client independently ported from the KOReader Z-Library plugin v1.0.68.\n\n• Discover: personalized recommendations and Z-Library’s most popular titles\n• Search books and scientific articles with language, format, and sort filters plus paged results\n• Book details with descriptions, similar titles, ISBN, and threaded reader comments\n• Favorites, account download history, and booklists synced to your account\n• Smart mirror discovery with health checks, redirect pinning, and clear bot-wall errors\n• Secure sign-in: email and password or a pasted browser session, stored in the device Keychain\n• Offline shelf: live download progress, cancel, retry, atomic saves, and Share to Books, Files, or another reader\n\nRequires iOS/iPadOS 17.0 or later and your own Z-Library account. The IPA in Releases is unsigned; SideStore, AltStore, FlareStore, Feather, or another sideloading tool signs it with your Apple ID. There is no built-in ebook reader — completed files open through the system Share sheet. No books are included. Not affiliated with or endorsed by Z-Library or KOReader. Source: https://github.com/ashbruh/zlibrary-ios",
+      "iconURL": "https://ashbruh.github.io/zlibrary-altstore/icon.png",
+      "tintColor": "#D45D32",
+      "category": "books",
+      "screenshots": {
+        "iphone": [
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/01-discover.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/02-search.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/03-book-details.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/04-downloading.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/05-downloads.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/06-library.jpg",
+            "width": 600,
+            "height": 1304
+          },
+          {
+            "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/07-booklists.jpg",
+            "width": 600,
+            "height": 1304
+          }
+        ]
+      },
+      "screenshotURLs": [
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/01-discover.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/02-search.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/03-book-details.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/04-downloading.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/05-downloads.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/06-library.jpg",
+        "https://ashbruh.github.io/zlibrary-altstore/screenshots/07-booklists.jpg"
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-20T14:30:19Z",
+          "localizedDescription": "First release — a native SwiftUI port of the KOReader Z-Library plugin v1.0.68.\n\n• Recommendations and most-popular shelves\n• Book and article search with language, format, sort, and paging\n• Book details, similar titles, ISBN, threaded comments\n• Favorites, download history, and booklists\n• Keychain-backed sign-in, session renewal, and browser-session fallback\n• Mirror health checks, auto-discovery, and redirect pinning\n• Progress downloads with cancel, retry, atomic saves, Share sheet, and author folders\n• Settings, search history, quota, and licence/credits",
+          "downloadURL": "https://github.com/ashbruh/zlibrary-ios/releases/download/v1.0.0/ZLibrary-1.0.0.ipa",
+          "size": 1403337,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "1.0.0",
+      "versionDate": "2026-12-20T14:30:19Z",
+      "versionDescription": "First release — a native SwiftUI port of the KOReader Z-Library plugin v1.0.68.\n\n• Recommendations and most-popular shelves\n• Book and article search with language, format, sort, and paging\n• Book details, similar titles, ISBN, threaded comments\n• Favorites, download history, and booklists\n• Keychain-backed sign-in, session renewal, and browser-session fallback\n• Mirror health checks, auto-discovery, and redirect pinning\n• Progress downloads with cancel, retry, atomic saves, Share sheet, and author folders\n• Settings, search history, quota, and licence/credits",
+      "downloadURL": "https://github.com/ashbruh/zlibrary-ios/releases/download/v1.0.0/ZLibrary-1.0.0.ipa",
+      "size": 1403337
+    }
+  ],
+  "news": [
+    {
+      "identifier": "zlibrary-ios-1.0.0",
+      "title": "ZLibrary for iOS is here",
+      "caption": "A native SwiftUI client with mirror discovery and offline downloads.",
+      "date": "2026-12-20",
+      "tintColor": "#D45D32",
+      "imageURL": "https://ashbruh.github.io/zlibrary-altstore/screenshots/01-discover.jpg",
+      "appID": "com.ahmedrazak.zlibrary",
+      "notify": false
+    }
+  ]
+}

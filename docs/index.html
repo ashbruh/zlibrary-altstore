@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ZLibrary for iOS — SideStore, AltStore &amp; FlareStore source</title>
+  <meta name="description" content="Add ZLibrary for iOS, a native SwiftUI client with mirror discovery and offline downloads, to SideStore, AltStore, FlareStore, Feather, or another sideloading tool.">
+  <meta name="theme-color" content="#0c2034">
+  <meta property="og:title" content="ZLibrary for iOS">
+  <meta property="og:description" content="A native SwiftUI client with mirror discovery and an offline shelf. Add the source to SideStore, AltStore, or FlareStore.">
+  <meta property="og:image" content="https://ashbruh.github.io/zlibrary-altstore/screenshots/01-discover.jpg">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="head">
+      <img class="icon" src="icon.png" width="112" height="112" alt="ZLibrary app icon — an open book with a copper bookmark">
+      <div>
+        <p class="eyebrow">SideStore · AltStore · FlareStore · Feather</p>
+        <h1>ZLibrary for iOS</h1>
+        <p class="tagline">Find your next great read. A native SwiftUI client with smart mirror discovery, account sync, and an offline shelf — independently ported from the KOReader plugin.</p>
+        <div class="version"><span class="dot"></span><span id="version-label">Latest release · iOS 17+ · unsigned IPA</span></div>
+      </div>
+    </div>
+
+    <div class="cta-grid">
+      <a class="btn sidestore" href="add/sidestore/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add to SideStore
+      </a>
+      <a class="btn altstore" href="add/altstore/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add to AltStore
+      </a>
+      <a class="btn flarestore" href="add/flarestore/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Add to FlareStore
+      </a>
+    </div>
+
+    <div class="source-box">
+      <span class="label">Source URL</span>
+      <code id="source-url">https://ashbruh.github.io/zlibrary-altstore/source.json</code>
+      <button class="copy" id="copy-button" type="button">Copy</button>
+    </div>
+    <p class="fine">Works with apps that read AltStore-format sources (SideStore, AltStore, FlareStore, Feather, ESign, Scarlet…). Prefer to sign it yourself? <a id="ipa-link" href="https://github.com/ashbruh/zlibrary-ios/releases/latest">Download the unsigned IPA from GitHub</a>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="gallery">
+    <h2>A proper reading companion</h2>
+    <p class="lead">Five focused tabs, a warm bookish design, and the KOReader plugin’s workflows rebuilt from the ground up in Swift.</p>
+    <div class="shots" aria-label="App screenshots">
+      <figure><img src="screenshots/01-discover.jpg" width="600" height="1304" loading="lazy" alt="Discover screen with recommended and popular titles"><figcaption>Discover</figcaption></figure>
+      <figure><img src="screenshots/02-search.jpg" width="600" height="1304" loading="lazy" alt="Search results with covers and metadata"><figcaption>Search books &amp; articles</figcaption></figure>
+      <figure><img src="screenshots/03-book-details.jpg" width="600" height="1304" loading="lazy" alt="Book details with description, similar titles and comments"><figcaption>Details &amp; comments</figcaption></figure>
+      <figure><img src="screenshots/04-downloading.jpg" width="600" height="1304" loading="lazy" alt="Live download progress on a book detail screen"><figcaption>Live progress</figcaption></figure>
+      <figure><img src="screenshots/05-downloads.jpg" width="600" height="1304" loading="lazy" alt="Completed download saved on the device"><figcaption>Offline shelf</figcaption></figure>
+      <figure><img src="screenshots/06-library.jpg" width="600" height="1304" loading="lazy" alt="Favorites synced with the account"><figcaption>Favorites</figcaption></figure>
+      <figure><img src="screenshots/07-booklists.jpg" width="600" height="1304" loading="lazy" alt="Booklists from the account"><figcaption>Booklists</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Everything the plugin does, made native</h2>
+    <p class="lead">Search, filter, discover and download — with clear messages when Z-Library’s undocumented API or a mirror misbehaves.</p>
+    <div class="features">
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+        <h3>Books &amp; scientific articles</h3>
+        <p>191 language values, 12 book formats, eight sort orders, and automatic paging. Formats are skipped for article searches, just like the plugin.</p>
+      </article>
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Smart mirror discovery</h3>
+        <p>Health-checked candidates, redirect pinning, cookie-loop protection, and honest bot-wall detection. The app never tries to defeat a browser challenge.</p>
+      </article>
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.2"/></svg></div>
+        <h3>Keychain security</h3>
+        <p>Email sign-in with the plugin’s two-endpoint fallback, automatic session renewal, or a pasted browser session. Secrets stay in the device Keychain.</p>
+      </article>
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg></div>
+        <h3>Reliable offline shelf</h3>
+        <p>Real byte progress, cancel, retry, atomic saves, unique names, optional author folders. Completed files open in your reader via the system Share sheet.</p>
+      </article>
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/></svg></div>
+        <h3>Your library, synced</h3>
+        <p>Recommendations, most popular, favorites, account download history, and booklists with detail pages. Daily download quota is shown in Settings.</p>
+      </article>
+      <article class="feature">
+        <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+        <h3>Open source, no tracking</h3>
+        <p>AGPL-3.0 Swift/SwiftUI code on GitHub. No ads, analytics, or third-party SDKs. The entire app is reproducible from source and testable against its local mock.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install in a minute</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Add the source, then sign in</h3>
+        <ol class="steps">
+          <li><strong>Open your sideloading app.</strong> Tap a button above on this device. SideStore and AltStore open with the source pre-filled; FlareStore users copy the URL and add it under Sources / Repositories.</li>
+          <li><strong>Sign the app with your own Apple ID.</strong> The release IPA is unsigned and contains no certificate. SideStore, AltStore, FlareStore, Feather, or another tool handles signing on-device.</li>
+          <li><strong>Sign in to Z-Library in the app.</strong> Use your email and password, or paste a browser’s <code>remix_userid</code> and <code>remix_userkey</code> cookies if sign-in is being refused.</li>
+          <li><strong>Find a book and download it.</strong> If the default mirror is down, open Settings → Connection &amp; auto-discovery. Completed files are in Downloads and in the Files app under On My iPhone → Z-Library.</li>
+        </ol>
+        <p class="note">No built-in ebook reader is bundled: Share a completed download to Books, a PDF reader, Files, or another reading app.</p>
+      </div>
+      <div class="panel">
+        <h3>Release details</h3>
+        <dl class="specs">
+          <div><dt>App</dt><dd>ZLibrary</dd></div>
+          <div><dt>Bundle ID</dt><dd>com.ahmedrazak.zlibrary</dd></div>
+          <div><dt>Version</dt><dd id="spec-version">Loading latest release…</dd></div>
+          <div><dt>Minimum OS</dt><dd id="spec-os">iOS / iPadOS 17.0</dd></div>
+          <div><dt>Architecture</dt><dd>arm64 · unsigned IPA</dd></div>
+          <div><dt>Source format</dt><dd>AltStore JSON with version history</dd></div>
+        </dl>
+        <p style="margin:18px 0 0"><a class="btn primary" id="ipa-button" style="width:100%" href="https://github.com/ashbruh/zlibrary-ios/releases/latest">Download unsigned IPA</a></p>
+        <p class="note">Source repository: <a href="https://github.com/ashbruh/zlibrary-altstore">ashbruh/zlibrary-altstore</a><br>App repository: <a href="https://github.com/ashbruh/zlibrary-ios">ashbruh/zlibrary-ios</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="callout">
+      <strong>Unofficial and provided as-is.</strong>
+      <p>Not affiliated with, sponsored by, or endorsed by Z-Library, KOReader, SideStore, AltStore, FlareStore, or Feather. Z-Library’s app API is undocumented and can change, throttle, or refuse requests at any time. This source distributes no books. You are responsible for respecting copyright, other applicable laws, and the terms of any service you use. AGPL-3.0 open-source software.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/ashbruh/zlibrary-ios">App source &amp; releases</a>
+      <a href="https://github.com/ashbruh/zlibrary-altstore">Store repository</a>
+      <a href="https://github.com/ashbruh/zlibrary-ios/blob/main/LICENSE">AGPL-3.0 licence</a>
+      <a href="https://github.com/ZlibraryKO/zlibrary.koplugin">Upstream plugin</a>
+    </div>
+    ZLibrary for iOS · Made with SwiftUI · Screenshots from the local mock test run
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var SOURCE = "https://ashbruh.github.io/zlibrary-altstore/source.json";
+  var toast = document.getElementById("toast");
+  var timer;
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(function () { toast.classList.remove("show"); }, 2200);
+  }
+  document.getElementById("copy-button").addEventListener("click", async function () {
+    var button = this;
+    try {
+      await navigator.clipboard.writeText(SOURCE);
+    } catch (error) {
+      var area = document.createElement("textarea");
+      area.value = SOURCE;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (ignored) {}
+      area.remove();
+    }
+    button.textContent = "Copied ✓";
+    notify("Source URL copied");
+    setTimeout(function () { button.textContent = "Copy"; }, 1800);
+  });
+  fetch("source.json", { cache: "no-store" }).then(function (response) {
+    if (!response.ok) { throw new Error("HTTP " + response.status); }
+    return response.json();
+  }).then(function (source) {
+    var app = source.apps && source.apps[0];
+    if (!app) { return; }
+    var version = app.version || "1.0.0";
+    document.getElementById("version-label").textContent = "Version " + version + " · iOS 17+ · unsigned IPA";
+    document.getElementById("spec-version").textContent = version + " (build " + (app.versions && app.versions[0] ? app.versions[0].buildVersion : "1") + ")";
+    var os = app.versions && app.versions[0] ? app.versions[0].minOSVersion : null;
+    if (os) { document.getElementById("spec-os").textContent = "iOS / iPadOS " + os; }
+    if (app.downloadURL) {
+      document.getElementById("ipa-link").href = app.downloadURL;
+      document.getElementById("ipa-button").href = app.downloadURL;
+    }
+  }).catch(function () { /* Static fallback text and links remain usable. */ });
+})();
+</script>
+</body>
+</html>

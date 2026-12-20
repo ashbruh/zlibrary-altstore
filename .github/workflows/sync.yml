@@ -1,0 +1,42 @@
+name: Sync store source
+
+# Keeps this standalone source repository in step with the latest published GitHub Release of
+# ashbruh/zlibrary-ios. No cross-repository secret or personal access token is needed: the app
+# repository is public and the IPA is downloaded only to read its Info.plist and exact byte size.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-store-source
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read latest published ZLibrary release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/sync_release.py --repository ashbruh/zlibrary-ios --source docs/source.json
+
+      - name: Commit source.json if it changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- docs/source.json; then
+            echo "Store source is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/source.json
+          git commit -m "Sync store source with latest ZLibrary release"
+          git push
